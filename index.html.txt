@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olive Loans - Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 90%;
+      max-width: 500px;
+      margin: 30px auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #28a745;
+      border: none;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+    #paymentSection {
+      display: none;
+      margin-top: 20px;
+      background: #e7f5e7;
+      padding: 15px;
+      border-radius: 5px;
+      border: 1px solid #b6e2b6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Olive Loans Registration</h2>
+
+    <form id="loanForm">
+      <label>Full Name:</label>
+      <input type="text" id="name" required />
+
+      <label>ID Number:</label>
+      <input type="number" id="id" required />
+
+      <label>Phone Number:</label>
+      <input type="tel" id="phone" required />
+
+      <label>Reason for Loan:</label>
+      <textarea id="reason" required></textarea>
+
+      <label>Repayment Plan:</label>
+      <select id="plan" required>
+        <option value="">--Select Option--</option>
+        <option value="monthly">Monthly</option>
+        <option value="weekly">Weekly</option>
+      </select>
+
+      <label>Next of Kin Name:</label>
+      <input type="text" id="nokName" required />
+
+      <label>Next of Kin Phone:</label>
+      <input type="tel" id="nokPhone" required />
+
+      <button type="button" onclick="showPayment()">Submit</button>
+    </form>
+
+    <div id="paymentSection">
+      <h3>Registration Fee Required</h3>
+      <p>Please pay a non-refundable registration fee of <strong>$20 (Ksh. 2,000)</strong>.</p>
+      <p><strong>Pay to Phone Number:</strong> 0108458813</p>
+      <p>After payment, click the button below to complete registration.</p>
+
+      <button onclick="finalSubmit()">Confirm Payment & Submit</button>
+    </div>
+
+  </div>
+
+  <script>
+    function showPayment() {
+      document.getElementById("paymentSection").style.display = "block";
+    }
+
+    function finalSubmit() {
+      // Capture form data
+      var name = document.getElementById("name").value;
+      var id = document.getElementById("id").value;
+      var phone = document.getElementById("phone").value;
+      var reason = document.getElementById("reason").value;
+      var plan = document.getElementById("plan").value;
+      var nokName = document.getElementById("nokName").value;
+      var nokPhone = document.getElementById("nokPhone").value;
+
+      // Format WhatsApp message
+      var message =
+        "New Olive Loans Registration%0A%0A" +
+        "Name: " + name + "%0A" +
+        "ID Number: " + id + "%0A" +
+        "Phone: " + phone + "%0A" +
+        "Reason for Loan: " + reason + "%0A" +
+        "Repayment Plan: " + plan + "%0A" +
+        "Next of Kin Name: " + nokName + "%0A" +
+        "Next of Kin Phone: " + nokPhone;
+
+      // WhatsApp number
+      var phoneNumber = "254759181735";
+
+      // Redirect to WhatsApp
+      window.location.href = "https://wa.me/" + phoneNumber + "?text=" + message;
+    }
+  </script>
+</body>
+</html>
